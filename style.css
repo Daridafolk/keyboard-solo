@@ -40,24 +40,11 @@ body {
   font-size: 50px;
 }
 
-.c {
-  color: green;
-}
-
-.w {
-  color: red;
-}
-
 .word {
   font-size: 55px;
   font-weight: 600;
   text-align: center;
   margin-top: 90px;
-}
-
-.word_incorrect {
-  background: red;
-  color: #fff;
 }
 
 main {
@@ -70,4 +57,18 @@ main {
   bottom: 20px;
   left: 20px;
   font-size: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.char {
+    font-size: 50px;
+    margin: 0 2px;
+}
+
+#result {
+  justify-content: center;
+  font-size: 50px;
 }
