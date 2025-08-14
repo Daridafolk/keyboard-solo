@@ -3,7 +3,6 @@ let currentWord = "";
 let currentIndex = 0;
 let correctCount = 0;
 let wrongCount = 0;
-let mistakesInWord = 0;
 let timerInterval;
 let timeElapsed = 60;
 let timerRunning = false;
@@ -44,7 +43,7 @@ function initGame() {
     displayWord();
     correctCountElement.textContent = correctCount;
     wrongCountElement.textContent = wrongCount;
-    mistakesElement.textContent = mistakesInWord;
+
 }
 
 function startTimer() {
@@ -82,29 +81,35 @@ document.addEventListener('keydown', (event) => {
         displayWord();
 
         if (currentIndex === currentWord.length) {
-            correctCount++;
-            correctCountElement.textContent = correctCount;
+            if (mistakesInWord === 0) {
+                correctCount++;
+                correctCountElement.textContent = correctCount;
+            } else {
+                wrongCount++;
+                wrongCountElement.textContent = wrongCount;
+            }
+
             if (correctCount === 5) {
                 endGame(true);
             } else {
-                initGame(); 
+                initGame();
             }
         }
     } else {
-        mistakesInWord++;
-        mistakesElement.textContent = mistakesInWord;
+        if (mistakesInWord === 0) {
+            mistakesInWord++;
+            const spans = wordElement.querySelectorAll('.char');
+            spans[currentIndex].style.color = 'red';
 
-        const spans = wordElement.querySelectorAll('.char');
-        spans[currentIndex].style.color = 'red';
-
-        if (mistakesInWord === currentWord.length) {
             wrongCount++;
             wrongCountElement.textContent = wrongCount;
+
             if (wrongCount === 5) {
                 endGame(false);
             } else {
-                initGame(); 
+                initGame();
             }
+
         }
     }
 });
